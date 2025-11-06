@@ -1,0 +1,115 @@
+{% extends 'base.html'%}
+
+{%block content%}
+{%load static%}
+<title>PTIT - Buy Books Online</title>
+<section class="background" style="background:url({%static 'images/background.png'%})">
+
+
+</div>
+<div clsss="hero">
+<div class="container">
+<div class="row " style="padding-bottom:124px">
+<div class="col-md-6 p-0">
+    <h1 class="boihut display-4">Buy Your <span class="boihut-favorite">Favorite</span> Books</h1>
+
+  <p class="boihut hero-text">Buy your favorite books from our huge list of collection. You will get your product delivered to your doorsteps in 24 hours. </p>
+  <p class="lead">
+    <a class="btn btn-primary button-buy" href="/category/" role="button">Buy Now</a>
+      <a class="btn btn-primary button-shop" href="/" role="button">Continue</a>
+  </p>
+</div>
+
+<div class="col-12 col-md-4">
+    <img class="img-fluid" src="{%static 'images/hero.png'%}"/>
+
+</div>
+</div></div>
+</div>
+</section>
+
+
+
+    <hr class="align:center"/>
+
+<div class="container ms-auto">
+    <div class="row" style="margin-top:-90px;background:#FFFFFF;">
+        <h3 class="text-front-page text-center pt-3 ">Books </h3>
+        <div class="container mt-4">
+            <form class="d-flex justify-content-center">
+                <div class="input-group" style="max-width: 500px;">
+                    <input type="text" name="q" class="form-control" placeholder="Search for books..." value="{{ request.GET.q }}">
+                    <button class="btn btn-primary" type="submit" style="height: 40px;">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    {%for book in books%}
+        
+
+         <div class="product-box col-6 col-md-2 mb-sm-4">
+             <a class="text-decoration-none" href="book/{{book.slug}}">
+           <img class="product-img" src="{{book.image.url}}"/>
+            <h3 class="book-title">{{book.title}} </h3>
+            <p class="book-price"><b>$ {{book.price}}</b></p>
+            <button class="btn btn-custom"> Buy Now </button>
+
+
+
+        </a></div>
+
+
+
+{% endfor %}
+
+</div>
+
+
+
+</div>
+{% if books.has_other_pages %}
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        {% if books.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ books.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">&laquo;</span>
+            </li>
+        {% endif %}
+
+        {% for i in books.paginator.page_range %}
+            {% if books.number == i %}
+                <li class="page-item active">
+                    <span class="page-link">{{ i }}</span>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ i }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">{{ i }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if books.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ books.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled">
+                <span class="page-link">&raquo;</span>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+
+
+{%endblock content%}
